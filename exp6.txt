@@ -1,0 +1,60 @@
+docker --version✅
+
+choco install kubernetes-cli
+
+kubectl version --client✅
+
+choco install minikube
+minikube start --driver=docker
+
+minikube status✅
+kubectl get nodes✅
+
+1. Create a new YAML file named nginx-pod.yaml with the following configuration:
+apiVersion: v1
+kind: Pod
+metadata:
+name: nginx-pod
+labels:
+app: nginx
+spec:
+containers:
+- name: nginx
+image: nginx:latest
+ports:
+- containerPort: 80
+2. Apply the configuration to create the Pod:
+kubectl apply -f nginx-pod.yaml✅
+3. Check the Pod status:
+kubectl get pods✅
+4. View detailed information about the Pod:
+kubectl describe pod nginx-pod✅
+5. Access the Pod in your browser by port forwarding:
+kubectl port-forward pod/nginx-pod 8080:80
+Then open http://localhost:8080.
+6. After testing, delete the Pod:
+kubectl delete pod nginx-pod
+Create and manage a Deployment:
+1. Create a Deployment for Nginx:
+kubectl create deployment my-nginx --image=nginx✅
+2. View the running Deployments and Pods:
+kubectl get deployments
+kubectl get pods -l app=my-nginx
+3. Scale the Deployment to 3 replicas:
+kubectl scale deployment my-nginx --replicas=3✅
+kubectl get pods
+4. Update the Nginx image version (Rolling Update):
+kubectl set image deployment/my-nginx nginx=nginx:1.25
+kubectl rollout status deployment/my-nginx
+5. If the update fails, rollback to the previous version:
+kubectl rollout undo deployment/my-nginx
+Expose the deployment as a service:
+1. Expose the deployment externally using a NodePort service:
+kubectl expose deployment my-nginx --type=NodePort --port=80✅
+2. Check the service details:
+kubectl get svc✅
+3. Get the accessible service URL using Minikube:
+minikube service my-nginx --url✅
+Open the displayed URL in your browser to confirm successful deployment.
+4. To remove the service:
+kubectl delete svc my-nginx
